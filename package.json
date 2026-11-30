@@ -10,6 +10,8 @@
   ],
   "packageManager": "bun@1.4.3",
   "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "verify": "bun scripts/pre-push.mjs --all",
     "dev:vscode": "bun run --filter alia-codea watch",
     "dev:cli": "bun run --filter @alia-codea/cli dev",
     "build": "bun run --filter alia-codea build && bun run --filter @alia-codea/cli build",
