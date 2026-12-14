@@ -12,14 +12,22 @@ agente siga conectado sin nadie: `external/service.ts`.
 
 ## Comandos
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
 ```bash
 bun install
-bun run lint          # Biome (CI: `bunx biome ci .`)
-bun run typecheck
-bun run test          # vitest; nunca `bun test` a pelo
+bun run lint:fix         # Biome con --write
 bun run build
 bun run package:vscode   # genera el VSIX (no publica)
 ```
+
+Los tests son vitest por paquete; nunca `bun test` a pelo.
 
 ## Reglas
 

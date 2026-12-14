@@ -18,6 +18,7 @@ bun run dev:vscode   # esbuild watch for the extension
 bun run dev:cli
 bun run test
 bun run lint
+bun run check        # what CI runs: lint, typecheck, test
 ```
 
 ## License
