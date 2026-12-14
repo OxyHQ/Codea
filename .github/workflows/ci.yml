@@ -33,16 +33,13 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Biome
-        run: bunx biome ci .
-
-      # `webview-ui` is a solution-style project (references only), so `tsc --noEmit`
-      # in it compiles nothing; `tsc -b` is the real check.
-      - name: Typecheck
-        run: bun run typecheck
-
-      - name: Test
-        run: bun run test
+      # `bun run check` is the gate, the same command a person runs locally
+      # (oxy docs/engineering/standards.md): `lint` (Biome, read-only), then
+      # `typecheck`, then `test`. `webview-ui` is a solution-style project
+      # (references only), so `tsc --noEmit` in it compiles nothing; the
+      # typecheck script runs `tsc -b` there, the real check.
+      - name: Check (lint, typecheck, test)
+        run: bun run check
 
   build:
     name: Build & package
