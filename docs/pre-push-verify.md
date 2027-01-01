@@ -19,7 +19,7 @@ against the default branch for a new one): Biome on the changed files; then this
 `verify:fast` package script when it defines one (put the fast guards there); then
 `scripts/check-secret-scan.mjs` when the repo has it. Seconds, no network, no database.
 `bun run verify` runs the same checks by hand. It is a cheaper subset of `bun run check`
-on purpose (no typecheck or test suites); CI runs the whole `bun run check`, and so can you
+on purpose (no test run); CI runs the whole `bun run check`, and so can you
 before pushing.
 
 - It fails closed only when a check fails, or when the pinned Bun cannot be had (below).

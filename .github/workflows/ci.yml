@@ -9,7 +9,7 @@ on:
   merge_group:
 
 # A push to a PR branch supersedes the last one. A push to `main` does not: each
-# main commit keeps its own run, because the release waits for CI on that exact SHA.
+# main commit keeps its own run.
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint, typecheck & test
+    name: Lint & test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,36 +35,6 @@ jobs:
 
       # `bun run check` is the gate, the same command a person runs locally
       # (oxy docs/engineering/standards.md): `lint` (Biome, read-only), then
-      # `typecheck`, then `test`. `webview-ui` is a solution-style project
-      # (references only), so `tsc --noEmit` in it compiles nothing; the
-      # typecheck script runs `tsc -b` there, the real check.
-      - name: Check (lint, typecheck, test)
+      # `test`. There is no code left to typecheck or build.
+      - name: Check (lint, test)
         run: bun run check
-
-  build:
-    name: Build & package
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Build the extension and the CLI
-        run: bun run build
-
-      # Builds the VSIX so a broken package fails here; it is not published.
-      - name: Package the VS Code extension
-        run: bun run package:vscode
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: alia-codea-vsix
-          path: packages/vscode/*.vsix
-          if-no-files-found: error
-          retention-days: 14
