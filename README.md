@@ -1,24 +1,28 @@
 # Codea
 
-Codea is Alia's coding assistant, in two surfaces:
+> **The Codea coding assistant was retired on 2027-01-01.**
+> **Codea Studio, the code editor, remains unaffected.**
 
-| Package | Name | What it is |
-| --- | --- | --- |
-| [`packages/vscode`](packages/vscode/) | `alia-codea` (`oxy.alia-codea`) | VS Code extension — chat, inline completions, agentic tools |
-| [`packages/cli`](packages/cli/) | `@alia-codea/cli` | Terminal assistant |
+Codea was Alia's coding assistant, in two surfaces: a VS Code extension (`oxy.alia-codea`) and a
+terminal CLI (`@alia-codea/cli`). Both were retired together, and their source was removed from this
+repository. It no longer contains, builds, tests or releases either of them.
 
-Both talk to Alia through the [Gemies](https://github.com/OxyHQ/Gemies) API, via
-[`@gemies/server`](https://www.npmjs.com/package/@gemies/server) and sign in with Oxy.
+- **Codea Studio is not part of this retirement.** The editor stays, and nothing in this
+  repository was needed to build it.
+- **History is preserved.** The last commit that still contains the assistant is
+  [`99fb804`](https://github.com/OxyHQ/Codea/commit/99fb804c5f254258f6a144d98b03524c1b60ada0).
+  Everything that was removed can be restored from it, or by reverting the retirement commit.
+- **Published releases were not touched.** This change does not unpublish or deprecate anything on
+  any package registry or marketplace.
 
 ## Development
 
+This repository now only holds the shared developer tooling: the pre-push hook and the Biome
+configuration.
+
 ```bash
 bun install
-bun run dev:vscode   # esbuild watch for the extension
-bun run dev:cli
-bun run test
-bun run lint
-bun run check        # what CI runs: lint, typecheck, test
+bun run check   # what CI runs: lint and test
 ```
 
 ## License
